@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "items": {
+    "agent-setup": {
+      "checkedAt": "2026-11-28T20:43:37.728Z",
+      "commit": "28d9e94",
+      "uncommittedChanges": true,
+      "result": "pass",
+      "summary": "CLAUDE.md created and its commands and notes match the scripts. This small media-build kit needs no project skills.",
+      "findings": [],
+      "evidence": [
+        "Read scripts/build.sh, check.py, check_live.sh, loop_clip.sh, make_frames.py, index.html, git log",
+        "Scope: repo root context file and scripts",
+        "Not checked: running build.sh end to end"
+      ]
+    },
+    "docs": {
+      "checkedAt": "2026-11-28T20:52:07.011Z",
+      "commit": "28d9e94",
+      "uncommittedChanges": true,
+      "result": "pass",
+      "summary": "README covers purpose, install, build and test; the missing licence and ffmpeg install note were accepted by the owner.",
+      "findings": [],
+      "accepted": [
+        "No LICENSE file at repo root: accepted as is by owner",
+        "README.md:17-20 has no ffmpeg/ffprobe install command: accepted as is by owner"
+      ],
+      "evidence": [
+        "Read README.md; ls found no LICENSE* or .env*; scripts don't read env vars",
+        "python3 scripts/check.py: exit 0",
+        "Owner chose to accept both findings as is",
+        "Scope: README, licence, env-settings needs",
+        "Not checked: deployed site, docs/ content accuracy"
+      ]
+    }
+  }
+}

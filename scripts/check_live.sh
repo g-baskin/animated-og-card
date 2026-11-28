@@ -10,20 +10,20 @@ tag(){ printf '%s' "$HTML" | grep -oiE "<meta[^>]+property=\"$1\"[^>]*>" | head 
        | sed -E 's/.*content="([^"]*)".*/\1/'; }
 
 TYPE=$(tag "og:type"); IMG=$(tag "og:image"); VID=$(tag "og:video")
-[[ "$TYPE" == video* ]] && pass "og:type=$TYPE (Discord needs video.*)" || bad "og:type='$TYPE' must be video.other for Discord"
-[[ "$IMG" == https://* ]] && pass "og:image absolute https" || bad "og:image missing or not absolute https: '$IMG'"
-[[ "$VID" == https://* ]] && pass "og:video absolute https" || bad "og:video missing or not absolute https: '$VID'"
+if [[ "$TYPE" == video* ]]; then pass "og:type=$TYPE (Discord needs video.*)"; else bad "og:type='$TYPE' must be video.other for Discord"; fi
+if [[ "$IMG" == https://* ]]; then pass "og:image absolute https"; else bad "og:image missing or not absolute https: '$IMG'"; fi
+if [[ "$VID" == https://* ]]; then pass "og:video absolute https"; else bad "og:video missing or not absolute https: '$VID'"; fi
 [[ "$HTML" == *BASE_URL* ]] && bad "BASE_URL placeholder still in page"
 
 if [[ -n "$IMG" ]]; then
   CT=$(curl -sI "$IMG" | grep -i '^content-type' | tr -d '\r')
-  [[ "$CT" =~ image/ ]] && pass "image $CT" || bad "image content-type: '$CT'"
+  if [[ "$CT" =~ image/ ]]; then pass "image $CT"; else bad "image content-type: '$CT'"; fi
 fi
 if [[ -n "$VID" ]]; then
   CT=$(curl -sI "$VID" | grep -i '^content-type' | tr -d '\r')
-  [[ "$CT" =~ video/mp4 ]] && pass "video $CT" || bad "video content-type: '$CT'"
+  if [[ "$CT" =~ video/mp4 ]]; then pass "video $CT"; else bad "video content-type: '$CT'"; fi
   CODE=$(curl -s -o /dev/null -w '%{http_code}' -H 'Range: bytes=0-1' "$VID")
-  [[ "$CODE" == 206 ]] && pass "byte-range returns 206 (iMessage will play)" \
-    || bad "byte-range returned $CODE, iMessage will fall back to the still"
+  if [[ "$CODE" == 206 ]]; then pass "byte-range returns 206 (iMessage will play)"
+  else bad "byte-range returned $CODE, iMessage will fall back to the still"; fi
 fi
 exit $fail
