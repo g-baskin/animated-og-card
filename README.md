@@ -1,5 +1,7 @@
 # animated-og-card
 
+![Pixel bird flying across an animated-og-card banner](assets/readme/banner.gif)
+
 Starter kit for **animated link-preview cards**: the card that pops up when you paste a URL into Discord, iMessage, Slack, etc.
 
 Most apps only show a still image, so this builds three versions and lets each app pick what it supports:
