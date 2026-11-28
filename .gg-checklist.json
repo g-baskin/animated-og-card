@@ -33,6 +33,21 @@
         "Not checked: deployed site, docs/ content accuracy"
       ]
     },
+    "git-github": {
+      "checkedAt": "2026-11-28T21:27:25.769Z",
+      "commit": "255780d",
+      "uncommittedChanges": true,
+      "result": "pass",
+      "summary": "Both earlier findings fixed: main now has a ruleset blocking deletion and force pushes, and .gitignore covers Python and env files.",
+      "findings": [],
+      "evidence": [
+        "gh api POST rulesets -> created 'protect-main' (id 28308844), active, ~DEFAULT_BRANCH, rules deletion + non_fast_forward",
+        "gh api rulesets -> 'protect-main active'",
+        "cat .gitignore -> build/, .DS_Store, __pycache__/, *.pyc, .env, .venv/",
+        "Scope: re-check of the 2 findings recorded earlier today only",
+        "Not checked: git history for large blobs; .gitignore change is uncommitted"
+      ]
+    },
     "naming": {
       "checkedAt": "2026-11-28T21:20:14.303Z",
       "commit": "6874fb1",
@@ -46,6 +61,55 @@
         "shellcheck scripts/*.sh, bash -n, py_compile: clean; python3 scripts/check.py dist: 7/7 PASS",
         "Scope: re-check of the single prior finding only, not a new review",
         "Not checked: docs/competitor-research.md, docs/pricing.md; check_live.sh not run (no deployed URL)"
+      ]
+    },
+    "quality-tools": {
+      "checkedAt": "2026-11-28T21:45:55.182Z",
+      "commit": "255780d",
+      "uncommittedChanges": true,
+      "result": "pass",
+      "summary": "The 5 earlier findings are fixed and re-verified with unchained commands. CI now pins ruff 0.8.4 and mypy 1.13.0, the same as local; lint.sh and check.py pass.",
+      "findings": [],
+      "evidence": [
+        "ruff --version: ruff 0.8.4; mypy --version: mypy 1.13.0; lint.yml pins changed to ruff==0.8.4 mypy==1.13.0",
+        "./scripts/lint.sh run alone: exit 0 (ruff check 'All checks passed', '2 files already formatted', mypy no issues)",
+        "python3 scripts/check.py dist run alone: exit 0, all 7 PASS (before and after restoring dist)",
+        "./scripts/build.sh \"Test\" \"smoke\": exit 8. make_frames.py wrote 96 frames; ffmpeg then failed on the WebP step (local ffmpeg has no libwebp encoder)",
+        "The smoke build changed dist/card.mp4 and card.png; restored from HEAD with git show; git diff --stat dist is empty",
+        "Scope: re-check of the 5 findings recorded earlier today, scripts/*.sh and scripts/*.py",
+        "Not checked: the GitHub CI run (not pushed); the full build past the WebP step on this machine; index.html"
+      ]
+    },
+    "secrets": {
+      "checkedAt": "2026-11-28T21:28:37.937Z",
+      "commit": "255780d",
+      "uncommittedChanges": true,
+      "result": "pass",
+      "summary": "No secrets found in tracked files or local Git history; .env is ignored; the project uses no credentials at all.",
+      "findings": [],
+      "evidence": [
+        "gitleaks git . --redact: 9 commits, ~94 KB scanned, no leaks found (RUNTIME)",
+        "git grep for key/token/password/private-key patterns across tracked files: only docs/templates warning against secrets",
+        "git log --all -p grep for AKIA/sk-/ghp_/xox/PRIVATE KEY/password= additions: no matches",
+        "Read .gitignore (.env, .venv ignored) and scripts/*.sh, check.py: no env-var or credential reads; skill bulletproof loaded",
+        "Scope: tracked files, all local refs' history, .gitignore, build/check scripts",
+        "Not checked: remote-only branches/forks, GitHub secret-scanning settings, deploy host env, binaries in dist/ beyond gitleaks' scan"
+      ]
+    },
+    "tests": {
+      "checkedAt": "2026-11-28T22:05:33.211Z",
+      "commit": "53f9134",
+      "uncommittedChanges": true,
+      "result": "pass",
+      "summary": "All 3 earlier findings are fixed and verified: scripts/test.sh runs a real build smoke test, the HTML check and negative tests, and check.py fails when an asset is missing.",
+      "findings": [],
+      "evidence": [
+        "./scripts/test.sh (PATH with /usr/local/opt/ffmpeg-full/bin): ALL TESTS PASSED (HTML check, build smoke into temp dir, missing-webp and bad og:type negatives)",
+        "check.py: missing budget file now FAILs (proven by negative test)",
+        "shasum dist/* before/after test: unchanged",
+        "./scripts/lint.sh: shellcheck, ruff, ruff format, mypy all clean",
+        "Scope: re-check of the 3 findings recorded earlier today only",
+        "Not checked: check_live.sh against a deployed URL; default /usr/local/bin/ffmpeg lacks libwebp so build.sh fails with it"
       ]
     }
   }
