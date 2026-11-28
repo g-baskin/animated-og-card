@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Animated OG Card</title>
+
+  <!-- Replace BASE_URL with your live site, e.g. https://g-baskin.github.io/animated-og-card -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="BASE_URL/">
+  <meta property="og:title" content="Animated OG Card">
+  <meta property="og:description" content="Share a link, watch it move.">
+
+  <!-- Still fallback: every app understands this. Swap to card.webp to animate in Discord. -->
+  <meta property="og:image" content="BASE_URL/dist/card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pixel bird flying across a project banner">
+
+  <!-- Video: played by Discord and (often) iMessage -->
+  <meta property="og:video" content="BASE_URL/dist/card.mp4">
+  <meta property="og:video:secure_url" content="BASE_URL/dist/card.mp4">
+  <meta property="og:video:type" content="video/mp4">
+  <meta property="og:video:width" content="1200">
+  <meta property="og:video:height" content="630">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="BASE_URL/dist/card.png">
+
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #1e1848; color: #fff;
+           display: grid; place-items: center; min-height: 100vh; }
+    main { max-width: 900px; padding: 24px; text-align: center; }
+    img { width: 100%; image-rendering: pixelated; border-radius: 12px; }
+    a { color: #9fc3ff; }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="dist/card.webp" alt="Animated card preview">
+    <p><a href="https://github.com/g-baskin/animated-og-card">View the repo</a></p>
+  </main>
+</body>
+</html>
