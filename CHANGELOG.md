@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- Pin Pillow to 13.0.0 in `requirements.txt` (fixes CVE-2026-96640, CVE-2026-96778, CVE-2026-128066, CVE-2026-128067, GHSA-78g4-xqwv-q3g8).
+
 ### Added
 
 - Animated README banner (`assets/readme/banner.gif`), built with the kit's own frame generator.
