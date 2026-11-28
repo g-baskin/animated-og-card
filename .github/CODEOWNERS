@@ -1,0 +1,6 @@
+# CODEOWNERS: owners are requested for review automatically.
+# Owners must have write access. Last matching pattern wins.
+# Turn on "Require review from Code Owners" in branch protection for this to gate merges.
+
+*                   @g-baskin
+/.github/           @g-baskin
