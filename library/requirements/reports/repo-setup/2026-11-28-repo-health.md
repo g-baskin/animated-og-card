@@ -26,10 +26,10 @@ A single `main` branch with feature branches in worktrees, per the owner's workf
 
 ## Ranked remediation (impact / effort)
 
-1. **High, 2 min: add a ruleset on `main`** requiring a pull request and blocking force pushes and deletion (Settings > Rules > Rulesets). Branch protection on private repos needs a paid GitHub plan; if unavailable, record it as accepted.
-2. **Medium, 30 min: add a CI workflow** that installs ffmpeg and Pillow and runs `shellcheck -S warning scripts/*.sh` and `python3 scripts/check.py dist`. Hand off to `ci-release-stinger`.
+1. **Deferred by owner (2026-11-28).** **High, 2 min: add a ruleset on `main`** requiring a pull request and blocking force pushes and deletion (Settings > Rules > Rulesets). Branch protection on private repos needs a paid GitHub plan; if unavailable, record it as accepted.
+2. **Deferred by owner (2026-11-28): no CI for now.** **Medium, 30 min: add a CI workflow** that installs ffmpeg and Pillow and runs `shellcheck -S warning scripts/*.sh` and `python3 scripts/check.py dist`. Hand off to `ci-release-stinger`.
 3. **Low, 1 min: turn on "Automatically delete head branches"** and choose one merge method (Settings > General).
-4. **Low, 1 min: add a repo description and topics** (e.g. `open-graph`, `link-preview`, `ffmpeg`).
+4. **Description done 2026-11-28; topics still open.** **Low, 1 min: add a repo description and topics** (e.g. `open-graph`, `link-preview`, `ffmpeg`).
 5. **Low, 1 min: extend `.gitignore`** with `__pycache__/`, `.venv/`, `.env`.
 6. **Low, ongoing: use Conventional Commits** for new commits, as `CONTRIBUTING.md` now asks.
 
