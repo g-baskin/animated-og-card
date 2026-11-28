@@ -71,5 +71,7 @@ for name, limit in BUDGET.items():
         size = os.path.getsize(p)
         total += size
         report(size <= limit, f"{name} {size/1e6:.2f} MB <= {limit/1e6:.2f} MB")
+    else:
+        report(False, f"{name} is missing")
 report(total <= 10_000_000, f"total assets {total/1e6:.2f} MB <= 10 MB (Apple limit)")
 sys.exit(1 if failed else 0)
