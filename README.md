@@ -49,3 +49,22 @@ Tweak motion, speed, and layout in `scripts/make_frames.py` (`FPS`, `SECONDS`, `
 - Send the link to yourself in Discord and iMessage.
 - Apps cache previews hard: when you change the art, rename the files (`card-v2.mp4`) or add `?v=2` to the URLs.
 - For Discord animation without video, change `og:image` to `card.webp`.
+
+## Quality checks
+
+```bash
+python3 scripts/check.py            # frame 0 = poster, seamless loop, size budgets
+./scripts/check_live.sh https://your-site/   # after deploy: og:type, https URLs, content types, byte-range 206
+```
+
+`check_live.sh` catches the two silent failures: Discord ignores `og:video` unless `og:type` is `video.other`, and iMessage falls back to the still if the host doesn't answer Range requests with `206`.
+
+## Loop any clip
+
+Have a recorded or AI-generated clip instead of a sprite? Make it loop seamlessly and get a matching poster:
+
+```bash
+./scripts/loop_clip.sh my-clip.mp4 1 dist   # 1-second crossfade from end into start
+```
+
+See `docs/` for competitor research and pricing.

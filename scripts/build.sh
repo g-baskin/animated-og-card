@@ -14,3 +14,4 @@ ffmpeg -y -loglevel error -framerate 12 -i "$F" \
   -vf "fps=12,scale=600:-1:flags=neighbor,split[a][b];[a]palettegen[p];[b][p]paletteuse" \
   -loop 0 dist/card.gif
 ls -lh dist
+python3 scripts/check.py dist
