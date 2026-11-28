@@ -3,33 +3,54 @@
   2. Loop is seamless: last frame is close to first frame
   3. File sizes stay inside budgets (Apple caps preview assets at 10 MB total)
 Usage: python3 scripts/check.py [dist_dir]"""
-import os, subprocess, sys, tempfile
+
+import os
+import subprocess
+import sys
+import tempfile
+
 from PIL import Image, ImageChops, ImageStat
 
 D = sys.argv[1] if len(sys.argv) > 1 else "dist"
-BUDGET = {"card.mp4": 2_000_000, "card.png": 200_000,
-          "card.webp": 1_500_000, "card.gif": 1_500_000}
-FRAME0_MAX = 3.0   # mean abs pixel diff (0-255) allowed between poster and video frame 0
-LOOP_MAX = 12.0    # allowed diff between last and first video frame
+BUDGET = {"card.mp4": 2_000_000, "card.png": 200_000, "card.webp": 1_500_000, "card.gif": 1_500_000}
+FRAME0_MAX = 3.0  # mean abs pixel diff (0-255) allowed between poster and video frame 0
+LOOP_MAX = 12.0  # allowed diff between last and first video frame
 failed = False
+
 
 def report(ok, msg):
     global failed
     failed |= not ok
     print(("PASS " if ok else "FAIL ") + msg)
 
+
 def diff(a, b):
     a, b = a.convert("RGB"), b.convert("RGB").resize(a.size)
     return sum(ImageStat.Stat(ImageChops.difference(a, b)).mean) / 3
+
 
 def frame(video, which, out):
     if which == "first":
         cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", video, "-frames:v", "1", out]
     else:  # last frame
-        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-sseof", "-0.5", "-i", video,
-               "-update", "1", "-q:v", "1", out]
+        cmd = [
+            "ffmpeg",
+            "-y",
+            "-loglevel",
+            "error",
+            "-sseof",
+            "-0.5",
+            "-i",
+            video,
+            "-update",
+            "1",
+            "-q:v",
+            "1",
+            out,
+        ]
     subprocess.run(cmd, check=True)
     return Image.open(out)
+
 
 mp4, png = os.path.join(D, "card.mp4"), os.path.join(D, "card.png")
 with tempfile.TemporaryDirectory() as tmp:
@@ -47,7 +68,8 @@ total = 0
 for name, limit in BUDGET.items():
     p = os.path.join(D, name)
     if os.path.exists(p):
-        size = os.path.getsize(p); total += size
+        size = os.path.getsize(p)
+        total += size
         report(size <= limit, f"{name} {size/1e6:.2f} MB <= {limit/1e6:.2f} MB")
 report(total <= 10_000_000, f"total assets {total/1e6:.2f} MB <= 10 MB (Apple limit)")
 sys.exit(1 if failed else 0)

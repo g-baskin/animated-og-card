@@ -31,7 +31,7 @@ See the [README](README.md) for publishing and custom sprites. Files in `dist/` 
 Run the local checks:
 
 ```bash
-shellcheck -S warning scripts/*.sh
+./scripts/lint.sh   # shellcheck, ruff check, ruff format --check, mypy
 python3 scripts/check.py dist
 ```
 

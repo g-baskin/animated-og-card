@@ -32,7 +32,7 @@ raw/get-started--commits--conventional-commits-1.0.0-official.md
 
 ## Checklist
 
-- [ ] I ran `shellcheck -S warning scripts/*.sh` and `python3 scripts/check.py dist` and they pass
+- [ ] I ran `./scripts/lint.sh` and `python3 scripts/check.py dist` and they pass
 - [ ] I updated `CHANGELOG.md` under `Unreleased` if this is a notable change
 - [ ] I updated documentation (README, guides) if behavior or setup changed
 - [ ] Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
