@@ -24,6 +24,6 @@ if [[ -n "$VID" ]]; then
   if [[ "$CT" =~ video/mp4 ]]; then pass "video $CT"; else bad "video content-type: '$CT'"; fi
   CODE=$(curl -s -o /dev/null -w '%{http_code}' -H 'Range: bytes=0-1' "$VID")
   if [[ "$CODE" == 206 ]]; then pass "byte-range returns 206 (iMessage will play)"
-  else bad "byte-range returned $CODE, iMessage will fall back to the still"; fi
+  else bad "byte-range returned $CODE, iMessage will fall back to the poster"; fi
 fi
 exit $fail

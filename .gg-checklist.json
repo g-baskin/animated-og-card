@@ -32,6 +32,21 @@
         "Scope: README, licence, env-settings needs",
         "Not checked: deployed site, docs/ content accuracy"
       ]
+    },
+    "naming": {
+      "checkedAt": "2026-11-28T21:20:14.303Z",
+      "commit": "6874fb1",
+      "uncommittedChanges": true,
+      "result": "pass",
+      "summary": "Re-check of the one prior finding: card.png is now consistently called 'poster' across README, scripts and index.html.",
+      "findings": [],
+      "evidence": [
+        "Fixed: README.md:11,15,62; scripts/build.sh:2; scripts/check.py:2; scripts/check_live.sh:27; index.html:15 now say 'poster'",
+        "grep -n -i still|fallback README.md scripts/* index.html: only the generic adjective 'still image' (README.md:7) and an unrelated 'still in page' (check_live.sh:16) remain",
+        "shellcheck scripts/*.sh, bash -n, py_compile: clean; python3 scripts/check.py dist: 7/7 PASS",
+        "Scope: re-check of the single prior finding only, not a new review",
+        "Not checked: docs/competitor-research.md, docs/pricing.md; check_live.sh not run (no deployed URL)"
+      ]
     }
   }
 }

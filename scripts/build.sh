@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds dist/card.png (still), card.webp + card.gif (animated), card.mp4 (video).
+# Builds dist/card.png (poster), card.webp + card.gif (animated), card.mp4 (video).
 # Usage: ./scripts/build.sh "Title" "subtitle"
 set -euo pipefail
 cd "$(dirname "$0")/.."

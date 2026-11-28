@@ -1,5 +1,5 @@
 """Quality checks for a built card. Exits non-zero if any check fails.
-  1. Frame 0 of card.mp4 matches card.png (what still-only apps show)
+  1. Frame 0 of card.mp4 matches card.png, the poster (what apps without animation show)
   2. Loop is seamless: last frame is close to first frame
   3. File sizes stay inside budgets (Apple caps preview assets at 10 MB total)
 Usage: python3 scripts/check.py [dist_dir]"""

@@ -8,11 +8,11 @@ Most apps only show a still image, so this builds three versions and lets each a
 
 | File | Used by | Moves? |
 |---|---|---|
-| `dist/card.png` | Everyone (fallback `og:image`) | No |
+| `dist/card.png` | Everyone (the **poster**: static `og:image` every app understands) | No |
 | `dist/card.webp` / `card.gif` | Discord, if set as `og:image` | Yes |
 | `dist/card.mp4` | Discord, iMessage (`og:video`) | Yes |
 
-Facebook/Messenger, X, and Android Google Messages will show the still, so **frame 0 is designed to look good on its own.**
+Facebook/Messenger, X, and Android Google Messages will show the poster, so **frame 0 is designed to look good on its own.**
 
 ## Build
 
@@ -59,7 +59,7 @@ python3 scripts/check.py            # frame 0 = poster, seamless loop, size budg
 ./scripts/check_live.sh https://your-site/   # after deploy: og:type, https URLs, content types, byte-range 206
 ```
 
-`check_live.sh` catches the two silent failures: Discord ignores `og:video` unless `og:type` is `video.other`, and iMessage falls back to the still if the host doesn't answer Range requests with `206`.
+`check_live.sh` catches the two silent failures: Discord ignores `og:video` unless `og:type` is `video.other`, and iMessage falls back to the poster if the host doesn't answer Range requests with `206`.
 
 ## Loop any clip
 
