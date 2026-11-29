@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-11-28
+
+### Added
+
+- Playable duck-shooting game on the site (`game/game.js`): click or tap the duck, 3 shots per duck, 10 ducks per round, score and hit tracker. Works with mouse and touch.
+- `build.sh` exports the game art (`dist/game/bg.png`, `fg.png`, `duck.png`) from the same sprites as the card.
+
 ## [0.3.0] - 2026-11-28
 
 ### Changed
@@ -39,7 +46,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Contributor docs: `CONTRIBUTING.md`, `SECURITY.md`, this changelog, `.editorconfig`.
 - GitHub issue and pull request templates, and `CODEOWNERS`.
 
-[Unreleased]: https://github.com/g-baskin/animated-og-card/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/g-baskin/animated-og-card/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/g-baskin/animated-og-card/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/g-baskin/animated-og-card/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/g-baskin/animated-og-card/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/g-baskin/animated-og-card/releases/tag/v0.1.0

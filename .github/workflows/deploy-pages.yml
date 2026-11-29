@@ -23,6 +23,7 @@ jobs:
           mkdir _site
           cp index.html _site/
           cp -r dist _site/
+          cp -r game _site/
           cp _headers _site/
           # dev deploys to its own preview URL, so its og tags must point there.
           if [ "$GITHUB_REF_NAME" = dev ]; then
