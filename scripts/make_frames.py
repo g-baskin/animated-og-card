@@ -205,6 +205,7 @@ def crosshair(f, i, s):
 
 # 18x14 pixel hound (original art). d = dark ear, t = tan muzzle, n = nose, w = white chest
 DOG_PAL = {
+    "r": (216, 40, 0),
     "k": (0, 0, 0),
     "b": (172, 124, 0),
     "d": (136, 20, 0),
@@ -254,6 +255,18 @@ DOG_LAUGH1 = (
     + DOG_FACE[8:]
 )
 DOG_LAUGH2 = DOG_FACE[:3] + [".kddkbkkbbkkbkddk."] + DOG_FACE[4:]
+# catch: mouth wide open (r = inside of the mouth) for a falling duck to drop into
+DOG_CATCH = (
+    DOG_FACE[:3]
+    + [".kddkbkkbbkkbkddk."]
+    + [DOG_FACE[4]]
+    + [
+        "...kkbtkkkktbkk...",
+        ".....kkrrrrkk.....",
+        ".....ktrrrrtk.....",
+    ]
+    + DOG_FACE[8:]
+)
 
 
 def dog_sprite(rows):
@@ -282,7 +295,7 @@ def game_assets(out="build/game"):
         sheet.paste(sprite(rows, False), (n * cell.width, 0))
     sheet.paste(sprite(DOWN, False).transpose(Image.FLIP_TOP_BOTTOM), (len(poses) * cell.width, 0))
     sheet.save(f"{out}/duck.png")
-    dogs = [DOG_WALK1, DOG_WALK2, DOG_FACE, DOG_LAUGH1, DOG_LAUGH2]
+    dogs = [DOG_WALK1, DOG_WALK2, DOG_FACE, DOG_LAUGH1, DOG_LAUGH2, DOG_CATCH]
     cw, ch = len(DOG_FACE[0]) * PX, len(DOG_FACE) * PX
     for rows in dogs:
         assert len(rows) == len(DOG_FACE) and all(len(r) == len(DOG_FACE[0]) for r in rows)

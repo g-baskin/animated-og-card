@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-11-29
+
+### Added
+
+- Ducks fly faster every round, and the last three rounds send two ducks at once (13 ducks per game, 3 shots per round).
+- Original arcade music loop during play and win/lose outro tunes; the dog barks before diving into the grass.
+- Shot ducks drop into the dog's open mouth; he holds them there before ducking back down.
+
+### Changed
+
+- README links the plain site URL instead of `?v=4`.
+- The Sound button now mutes through one master volume, so it silences music mid-play.
+
 ## [0.5.0] - 2026-11-28
 
 ### Added
@@ -59,7 +72,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Contributor docs: `CONTRIBUTING.md`, `SECURITY.md`, this changelog, `.editorconfig`.
 - GitHub issue and pull request templates, and `CODEOWNERS`.
 
-[Unreleased]: https://github.com/g-baskin/animated-og-card/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/g-baskin/animated-og-card/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/g-baskin/animated-og-card/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/g-baskin/animated-og-card/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/g-baskin/animated-og-card/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/g-baskin/animated-og-card/compare/v0.3.0...v0.4.0
