@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-11-29
+
+### Changed
+
+- `build.sh` now renders the card frames with HyperFrames (`scripts/hf_frames.py` renders `hyperframes/index.html` in headless Chrome); `dist/` rebuilt from it. Needs Node 22+. `FRAMES=python`, a custom sprite in `assets/sprite/`, or a missing `npx` falls back to the Pillow frames.
+
 ## [0.6.1] - 2026-11-29
 
 ### Added
@@ -78,7 +84,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Contributor docs: `CONTRIBUTING.md`, `SECURITY.md`, this changelog, `.editorconfig`.
 - GitHub issue and pull request templates, and `CODEOWNERS`.
 
-[Unreleased]: https://github.com/g-baskin/animated-og-card/compare/v0.6.1...HEAD
+[Unreleased]: https://github.com/g-baskin/animated-og-card/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/g-baskin/animated-og-card/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/g-baskin/animated-og-card/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/g-baskin/animated-og-card/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/g-baskin/animated-og-card/compare/v0.4.1...v0.5.0
