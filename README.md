@@ -1,6 +1,6 @@
 # animated-og-card
 
-![Pixel bird flying across an animated-og-card banner](assets/readme/banner.gif)
+![Pixel mallard flying over tall grass in an NES light-gun-style animated-og-card banner](assets/readme/banner.gif)
 
 Starter kit for **animated link-preview cards**: the card that pops up when you paste a URL into Discord, iMessage, Slack, etc.
 
@@ -54,7 +54,7 @@ assets/sprite/walk_02.png
 ...
 ```
 
-The builder scales them up with nearest-neighbor (keeps pixels crisp), loops through them, and moves the sprite back and forth, flipping it to face the direction of travel. With no frames there, it uses the built-in placeholder bird.
+The builder scales them up with nearest-neighbor (keeps pixels crisp), loops through them, and moves the sprite back and forth, flipping it to face the direction of travel. With no frames there, it uses the built-in pixel duck in an NES light-gun-style scene (original art, not game assets).
 
 Tweak motion, speed, and layout in `scripts/make_frames.py` (`FPS`, `SECONDS`, `PX`, path math).
 
@@ -89,3 +89,7 @@ Have a recorded or AI-generated clip instead of a sprite? Make it loop seamlessl
 ```
 
 See `docs/` for competitor research and pricing.
+
+## License
+
+[GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0-only).

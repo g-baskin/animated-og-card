@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-11-28
+
+### Changed
+
+- Default card art is now an NES light-gun-style scene (sky, tree, tall grass, score bar) with a flapping pixel mallard. Original art, not game assets.
+- Licensed under AGPL-3.0 (`LICENSE`).
+- `card.webp` is now encoded losslessly with Pillow (frame-diffed): crisper and about 10x smaller.
+- `dev` deploys to https://dev.animated-og-card.pages.dev/ with its own og URLs and no `noindex` header.
+
 ## [0.2.0] - 2026-11-28
 
 ### Added
@@ -30,6 +39,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Contributor docs: `CONTRIBUTING.md`, `SECURITY.md`, this changelog, `.editorconfig`.
 - GitHub issue and pull request templates, and `CODEOWNERS`.
 
-[Unreleased]: https://github.com/g-baskin/animated-og-card/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/g-baskin/animated-og-card/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/g-baskin/animated-og-card/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/g-baskin/animated-og-card/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/g-baskin/animated-og-card/releases/tag/v0.1.0
