@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1200, height=630" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1200px; height: 630px; overflow: hidden; background: #3cbcfc; }
+      #root { position: relative; width: 100%; height: 100%; font-family: Arial, Helvetica, sans-serif; }
+      .px { position: absolute; image-rendering: pixelated; }
+      #bg { left: 0; top: 0; }
+      #fg { left: 0; top: 370px; }
+      #duck { width: 160px; height: 120px; background: url(assets/duck.png) 0 0 no-repeat; image-rendering: pixelated; position: absolute; }
+      #sight { position: absolute; width: 92px; height: 92px; }
+      h1, p.sub { position: absolute; color: #fcfcfc; font-weight: 700; text-shadow: 6px 6px 0 #000; -webkit-text-stroke: 2px #000; paint-order: stroke fill; }
+      h1 { left: 80px; top: 70px; font-size: 84px; }
+      p.sub { left: 84px; top: 180px; font-size: 34px; text-shadow: 3px 3px 0 #000; }
+      #hud { position: absolute; left: 0; top: 560px; width: 1200px; height: 70px; background: #000;
+             color: #fcfcfc; font-size: 26px; font-weight: 700; display: flex; align-items: center; gap: 40px; padding: 0 40px; }
+      #hud i { display: inline-block; width: 20px; height: 20px; margin-left: 14px; vertical-align: -2px; }
+      #hud i.b { width: 12px; height: 24px; margin-left: 12px; background: #fcfcfc; vertical-align: -4px; }
+      #hud i.w { background: #fcfcfc; } #hud i.o { background: #f83800; }
+      #hud { gap: 28px; }
+      #hud .g { color: #58d854; } #hud .r { color: #f83800; } #hud .score { margin-left: auto; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4" data-width="1200" data-height="630">
+      <img id="bg" class="px clip" src="assets/bg.png" alt="" data-start="0" data-duration="4" data-track-index="0" />
+      <div id="duck" class="clip" data-start="0" data-duration="4" data-track-index="1"></div>
+      <img id="fg" class="px clip" src="assets/fg.png" alt="" data-start="0" data-duration="4" data-track-index="2" />
+      <svg id="sight" class="clip" viewBox="-46 -46 92 92" data-start="0" data-duration="4" data-track-index="3">
+        <circle r="30" fill="none" stroke="#f83800" stroke-width="6" />
+        <path d="M-46 0H-14M14 0H46M0 -46V-14M0 14V46" stroke="#f83800" stroke-width="6" />
+      </svg>
+      <h1 id="title" class="clip" data-start="0" data-duration="4" data-track-index="4">Animated OG Card</h1>
+      <p id="subtitle" class="sub clip" data-start="0" data-duration="4" data-track-index="5">Shoot the duck. Click to play.</p>
+      <div id="hud" class="clip" data-start="0" data-duration="4" data-track-index="6">
+        <span class="g">SHOT <i class="b"></i><i class="b"></i><i class="b"></i></span>
+        <span class="g">HIT <i class="w"></i><i class="w"></i><i class="w"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></span>
+        <span class="r">CLICK TO PLAY</span>
+        <span class="score">SCORE 001500</span>
+      </div>
+    </div>
+    <script>
+      // Same path as scripts/make_frames.py: sine sweep with a bob, sight trailing by a fixed phase.
+      const W = 1200, SW = 160, SH = 120;
+      const duck = document.getElementById("duck"), sight = document.getElementById("sight");
+      const pos = (t) => [80 + ((Math.sin(2 * Math.PI * t) + 1) / 2) * (W - 160 - SW), 225 + 30 * Math.sin(4 * Math.PI * t)];
+      const state = { t: 0 };
+      function draw() {
+        const t = state.t % 1;
+        const [x, y] = pos(t);
+        const flip = Math.cos(2 * Math.PI * t) < 0;
+        const pose = [0, 1, 2, 1][Math.floor(t * 96 / 3) % 4];
+        duck.style.transform = `translate(${x}px, ${y}px) scaleX(${flip ? -1 : 1})`;
+        duck.style.backgroundPosition = `-${pose * SW}px 0`;
+        const [sx, sy] = pos((t - 0.06 + 1) % 1);
+        sight.style.transform = `translate(${sx + SW / 2 - 46}px, ${sy + SH / 2 - 46}px)`;
+      }
+      const tl = gsap.timeline({ paused: true });
+      tl.to(state, { t: 1, duration: 4, ease: "none", onUpdate: draw }, 0);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+      draw();
+    </script>
+  </body>
+</html>

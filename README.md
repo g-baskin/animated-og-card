@@ -96,6 +96,10 @@ Have a recorded or AI-generated clip instead of a sprite? Make it loop seamlessl
 
 See `docs/` for competitor research and pricing.
 
+## HyperFrames version
+
+`hyperframes/` holds the same card written as HTML and rendered to MP4 by [HyperFrames](https://github.com/heygen-com/hyperframes). It is an alternative to the Python build, not part of it. See [hyperframes/README.md](hyperframes/README.md).
+
 ## License
 
 [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0-only).
