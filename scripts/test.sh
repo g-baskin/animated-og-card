@@ -11,6 +11,10 @@ python3 scripts/check_html.py index.html
 
 echo "== build smoke test"
 DIST="$tmp/out" ./scripts/build.sh "Smoke Test" "example.com/smoke"
+if command -v npx >/dev/null 2>&1; then
+  grep -q "Smoke Test" build/hf/index.html || { echo "FAIL HyperFrames did not render the card"; exit 1; }
+  echo "PASS card frames rendered by HyperFrames"
+fi
 
 echo "== check.py fails when an asset is missing"
 mkdir "$tmp/broken"

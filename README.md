@@ -18,7 +18,7 @@ Facebook/Messenger, X, and Android Google Messages will show the poster, so **fr
 
 ## Build
 
-Requires Python 3 + Pillow and ffmpeg.
+Requires Python 3 + Pillow, ffmpeg and Node 22+ (for HyperFrames).
 
 ```bash
 pip install -r requirements.txt
@@ -96,9 +96,9 @@ Have a recorded or AI-generated clip instead of a sprite? Make it loop seamlessl
 
 See `docs/` for competitor research and pricing.
 
-## HyperFrames version
+## HyperFrames
 
-`hyperframes/` holds the same card written as HTML and rendered to MP4 by [HyperFrames](https://github.com/heygen-com/hyperframes). It is an alternative to the Python build, not part of it. See [hyperframes/README.md](hyperframes/README.md).
+The card is rendered by [HyperFrames](https://github.com/heygen-com/hyperframes): `build.sh` fills the title and subtitle into `hyperframes/index.html`, renders it frame by frame in headless Chrome, and encodes the frames to PNG/MP4/WebP/GIF/AVIF. Edit the card's look in that HTML file. Needs Node 22+ (Chrome downloads on first run). `FRAMES=python ./scripts/build.sh ...` uses the older Pillow renderer instead, which also takes over when you add your own sprite to `assets/sprite/` or `npx` is missing.
 
 ## License
 
