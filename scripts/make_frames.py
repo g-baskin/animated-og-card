@@ -170,6 +170,7 @@ def background(hud=True):
     for n in range(10):
         block(d, 330 + n * 34, HUD_Y + 24, 20, 20, (252, 252, 252) if n < 3 else (248, 56, 0))
     d.text((W - 280, HUD_Y + 20), "SCORE 001500", font=small, fill=(252, 252, 252))
+    d.text((700, HUD_Y + 20), "CLICK TO PLAY", font=small, fill=(248, 56, 0))
     # title with a hard drop shadow, NES style
     for (dx, dy), col in (((6, 6), (0, 0, 0)), ((0, 0), (252, 252, 252))):
         d.text((80 + dx, 70 + dy), TITLE, font=font(84), fill=col)
@@ -178,6 +179,28 @@ def background(hud=True):
 
 
 BG = background()
+
+
+def duck_pos(t, s):
+    x = (math.sin(2 * math.pi * t) + 1) / 2
+    return int(80 + x * (W - 160 - s.width)), int(225 + 30 * math.sin(4 * math.pi * t))
+
+
+def crosshair(f, i, s):
+    """Red sight trailing the duck by a fixed phase, so the loop stays seamless."""
+    lag = (i / N - 0.06) % 1
+    cx, cy = duck_pos(lag, s)
+    cx, cy = cx + s.width // 2, cy + s.height // 2
+    d = ImageDraw.Draw(f)
+    red = (248, 56, 0)
+    d.ellipse([cx - 30, cy - 30, cx + 30, cy + 30], outline=red, width=6)
+    for a, b in (
+        ((cx - 46, cy - 3), (cx - 14, cy + 3)),
+        ((cx + 14, cy - 3), (cx + 46, cy + 3)),
+        ((cx - 3, cy - 46), (cx + 3, cy - 14)),
+        ((cx - 3, cy + 14), (cx + 3, cy + 46)),
+    ):
+        d.rectangle([a, b], fill=red)
 
 
 def game_assets(out="build/game"):
@@ -209,5 +232,7 @@ for i in range(N):
     py = int(225 + 30 * math.sin(4 * math.pi * t))  # gentle bob
     f = BG.copy()
     f.paste(s, (px, py), s)
+    if not custom:
+        crosshair(f, i, s)
     f.save(f"{OUT}/f{i:04d}.png")
 print(f"wrote {N} frames to {OUT}")
