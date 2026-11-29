@@ -1,8 +1,8 @@
 # animated-og-card
 
-[![Animated OG Card: a pixel mallard flying over tall grass, NES light-gun style](dist/card.gif)](https://animated-og-card.pages.dev/?v=4)
+[![Animated OG Card: a pixel mallard flying over tall grass, NES light-gun style](dist/card.gif)](https://animated-og-card.pages.dev/)
 
-**Live demo:** <https://animated-og-card.pages.dev/?v=4>. Paste it into Discord or iMessage to see the card move.
+**Live demo:** <https://animated-og-card.pages.dev/>. Paste it into Discord or iMessage to see the card move.
 
 Starter kit for **animated link-preview cards**: the card that pops up when you paste a URL into Discord, iMessage, Slack, etc.
 
@@ -48,7 +48,7 @@ curl -s -A 'Mozilla/5.0 (compatible; Discordbot/2.0)' https://your-site/ | grep 
 
 ## Play
 
-The site itself is a small duck-shooting game: click or tap the duck (3 shots per duck, 10 ducks per round). A hound walks in, fetches your ducks and laughs at misses; sounds are synthesized in `game/sound.js` (Sound on/off button). It lives in `game/game.js` and draws art that `build.sh` exports to `dist/game/` from the same sprites as the card. Link previews stay the animated card; chat apps can't run games.
+The site itself is a small duck-shooting game: click or tap the ducks, 3 shots per round, 10 rounds. Ducks fly faster each round and the last three rounds send two at once. A hound walks in, barks, catches shot ducks in his mouth and laughs at misses. Music and sounds are original and synthesized in `game/sound.js` (Sound on/off button). The game lives in `game/game.js` and draws art that `build.sh` exports to `dist/game/` from the same sprites as the card. Link previews stay the animated card; chat apps can't run games.
 
 ## Use your own character
 
