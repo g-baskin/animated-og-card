@@ -15,4 +15,4 @@ Not wired into `build.sh`: the Python pipeline stays the source of `dist/`.
 
 Findings: matches the Python card's motion and layout (mean pixel difference about 10/255, mostly font
 rendering); render takes about 50 s against a few seconds for Python; the contrast check flags white text on
-the sky (it ignores the outline). The HUD's hit squares aren't reproduced yet.
+the sky (it ignores the outline).

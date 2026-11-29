@@ -18,6 +18,10 @@
       p.sub { left: 84px; top: 180px; font-size: 34px; text-shadow: 3px 3px 0 #000; }
       #hud { position: absolute; left: 0; top: 560px; width: 1200px; height: 70px; background: #000;
              color: #fcfcfc; font-size: 26px; font-weight: 700; display: flex; align-items: center; gap: 40px; padding: 0 40px; }
+      #hud i { display: inline-block; width: 20px; height: 20px; margin-left: 14px; vertical-align: -2px; }
+      #hud i.b { width: 12px; height: 24px; margin-left: 12px; background: #fcfcfc; vertical-align: -4px; }
+      #hud i.w { background: #fcfcfc; } #hud i.o { background: #f83800; }
+      #hud { gap: 28px; }
       #hud .g { color: #58d854; } #hud .r { color: #f83800; } #hud .score { margin-left: auto; }
     </style>
   </head>
@@ -33,7 +37,9 @@
       <h1 id="title" class="clip" data-start="0" data-duration="4" data-track-index="4">Animated OG Card</h1>
       <p id="subtitle" class="sub clip" data-start="0" data-duration="4" data-track-index="5">Shoot the duck. Click to play.</p>
       <div id="hud" class="clip" data-start="0" data-duration="4" data-track-index="6">
-        <span class="g">SHOT ▮▮▮</span><span class="g">HIT</span><span class="r">CLICK TO PLAY</span>
+        <span class="g">SHOT <i class="b"></i><i class="b"></i><i class="b"></i></span>
+        <span class="g">HIT <i class="w"></i><i class="w"></i><i class="w"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></span>
+        <span class="r">CLICK TO PLAY</span>
         <span class="score">SCORE 001500</span>
       </div>
     </div>
