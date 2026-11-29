@@ -1,8 +1,8 @@
 # animated-og-card
 
-![Pixel mallard flying over tall grass in an NES light-gun-style animated-og-card banner](assets/readme/banner.gif)
+[![Animated OG Card: a pixel mallard flying over tall grass, NES light-gun style](dist/card.gif)](https://animated-og-card.pages.dev/?v=4)
 
-**Live demo:** <https://animated-og-card.pages.dev/?v=4> (paste it into Discord or iMessage to see the card move).
+**Live demo:** <https://animated-og-card.pages.dev/?v=4>. Paste it into Discord or iMessage to see the card move.
 
 Starter kit for **animated link-preview cards**: the card that pops up when you paste a URL into Discord, iMessage, Slack, etc.
 
