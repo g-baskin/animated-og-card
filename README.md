@@ -2,6 +2,8 @@
 
 ![Pixel mallard flying over tall grass in an NES light-gun-style animated-og-card banner](assets/readme/banner.gif)
 
+**Live demo:** <https://animated-og-card.pages.dev/?v=4> (paste it into Discord or iMessage to see the card move).
+
 Starter kit for **animated link-preview cards**: the card that pops up when you paste a URL into Discord, iMessage, Slack, etc.
 
 Most apps only show a still image, so this builds three versions and lets each app pick what it supports:
