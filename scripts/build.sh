@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
-# Builds "$DIST"/card.png (poster), card.webp + card.gif (animated), card.mp4 (video).
+# Builds "$DIST"/card.png (poster), card.webp + card.gif (+ card.avif) (animated), card.mp4 (video).
 # Usage: ./scripts/build.sh "Title" "subtitle"   (DIST=dir to write elsewhere)
+#   MODE=autoplay|player rewrites $HTML (default index.html) to that tag set; IMAGE=webp|avif|gif
 set -euo pipefail
 cd "$(dirname "$0")/.."
 DIST="${DIST:-dist}"
+HTML="${HTML:-index.html}"
+case "${MODE:-}" in ""|autoplay|player) ;; *) echo "error: MODE must be autoplay or player" >&2; exit 1 ;; esac
 # Homebrew's plain ffmpeg lacks libwebp; fall back to ffmpeg-full if it is installed.
 if ! ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libwebp; then
   for d in /opt/homebrew/opt/ffmpeg-full/bin /usr/local/opt/ffmpeg-full/bin; do
@@ -22,5 +25,20 @@ ffmpeg -y -loglevel error -framerate 24 -i "$F" -c:v libwebp -loop 0 -quality 75
 ffmpeg -y -loglevel error -framerate 12 -i "$F" \
   -vf "fps=12,scale=600:-1:flags=neighbor,split[a][b];[a]palettegen[p];[b][p]paletteuse" \
   -loop 0 "$DIST"/card.gif
+encoders=$(ffmpeg -hide_banner -encoders 2>/dev/null)
+rm -f "$DIST"/card.avif
+if grep -q libsvtav1 <<<"$encoders"; then
+  SVT_LOG=1 ffmpeg -y -loglevel error -framerate 24 -i "$F" -c:v libsvtav1 -crf 40 -pix_fmt yuv420p \
+    -loop 0 "$DIST"/card.avif
+elif grep -q libaom-av1 <<<"$encoders"; then
+  ffmpeg -y -loglevel error -framerate 24 -i "$F" -c:v libaom-av1 -cpu-used 8 -crf 40 \
+    -pix_fmt yuv420p -loop 0 "$DIST"/card.avif
+else
+  echo "warning: ffmpeg has no AV1 encoder (libsvtav1/libaom-av1); skipping card.avif" >&2
+fi
 ls -lh "$DIST"
 python3 scripts/check.py "$DIST"
+if [ -n "${MODE:-}" ]; then
+  python3 scripts/set_mode.py "$HTML" "$MODE" "${IMAGE:-webp}"
+  python3 scripts/check_html.py "$HTML"
+fi

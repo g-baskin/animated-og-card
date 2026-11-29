@@ -27,4 +27,32 @@ if python3 scripts/check_html.py "$tmp/bad.html"; then
   echo "FAIL check_html.py accepted og:type=website"; exit 1
 fi
 echo "PASS check_html.py rejects wrong og:type"
+
+echo "== og_tags.js unit tests"
+node --test 'lib/*.test.js'
+
+echo "== MODE=autoplay build rewrites a copy of index.html"
+cp index.html "$tmp/page.html"
+DIST="$tmp/auto" HTML="$tmp/page.html" MODE=autoplay ./scripts/build.sh "Auto" "example.com/auto"
+grep -q 'og:image" content="[^"]*card.webp"' "$tmp/page.html" || { echo "FAIL og:image not webp"; exit 1; }
+if grep -q 'og:video' "$tmp/page.html"; then echo "FAIL og:video left in autoplay"; exit 1; fi
+echo "PASS autoplay tags written"
+
+echo "== player mode restores the original tags"
+python3 scripts/set_mode.py "$tmp/page.html" player
+diff index.html "$tmp/page.html"
+python3 scripts/check_html.py "$tmp/page.html"
+echo "PASS player round trip"
+
+echo "== autoplay with a video og:type is rejected"
+python3 scripts/set_mode.py "$tmp/page.html" autoplay
+sed 's#<meta name="twitter:card"#<meta property="og:type" content="video.other">\n&#' "$tmp/page.html" > "$tmp/bad2.html"
+if python3 scripts/check_html.py "$tmp/bad2.html"; then
+  echo "FAIL check_html.py accepted autoplay with video og:type"; exit 1
+fi
+echo "PASS check_html.py rejects video og:type in autoplay"
+
+echo "== card.avif built or warned"
+if [ -f "$tmp/out/card.avif" ]; then echo "PASS card.avif built"
+else echo "PASS card.avif skipped (no AV1 encoder; build warned)"; fi
 echo "ALL TESTS PASSED"

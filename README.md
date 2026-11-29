@@ -25,6 +25,25 @@ pip install pillow
 
 Outputs land in `dist/`.
 
+## Autoplay
+
+Discord shows `og:video` behind a play button. To make the card loop on its own in Discord while iMessage/Telegram keep the MP4:
+
+- **Cloudflare Pages (default):** `functions/index.js` serves Discord (`Discordbot` user agent) the same page with `og:type=website`, an animated `og:image` (`dist/card.webp`) and no `og:video` tags. Everyone else gets `index.html` unchanged; responses carry `Vary: User-Agent`. Set the Pages env var `OG_IMAGE=avif` or `gif` to pick another file. Delete `functions/index.js` to roll back.
+- **Static hosts without Functions:** choose one tag set for everyone:
+
+```bash
+MODE=autoplay ./scripts/build.sh "My Project" "subtitle"   # animated og:image, no video
+MODE=player   ./scripts/build.sh "My Project" "subtitle"   # og:video (the default tags)
+python3 scripts/set_mode.py index.html autoplay avif       # switch without rebuilding
+```
+
+`card.avif` (much smaller than webp) is built when ffmpeg has `libsvtav1` or `libaom-av1`; otherwise the build warns and skips it. Discord caches previews for about 30 minutes, so test with `?v=2` on the URL. Check what Discord gets with:
+
+```bash
+curl -s -A 'Mozilla/5.0 (compatible; Discordbot/2.0)' https://your-site/ | grep og:
+```
+
 ## Use your own character
 
 Drop numbered PNG frames (e.g. a 16- or 32-px sprite walk cycle from Aseprite) into `assets/sprite/`:
