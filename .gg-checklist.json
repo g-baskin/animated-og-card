@@ -14,6 +14,28 @@
         "Not checked: running build.sh end to end"
       ]
     },
+    "build-release": {
+      "checkedAt": "2026-11-28T22:51:57.604Z",
+      "commit": "04e218b",
+      "uncommittedChanges": false,
+      "result": "issues",
+      "summary": "All 5 fixes committed locally on feature/release-process (stacked on PR #4); not pushed, merged or tagged yet, so still open on main.",
+      "findings": [
+        "Repo-wide - medium - no version on main and no v0.1.0 tag/GitHub release. Fix ready: VERSION 0.1.0 in local commit 0f4031b; push, merge, then tag v0.1.0 and gh release create.",
+        "CHANGELOG.md:8 - medium - main has only [Unreleased]. Fix ready in 0f4031b ([0.1.0] - 2026-11-28 plus compare links); needs merge.",
+        "CONTRIBUTING.md - medium - no release steps on main. Fix ready in 0f4031b (Releasing section); needs merge.",
+        "CONTRIBUTING.md:22-24 - low - says branch off main. Fix ready in 0f4031b (branch off dev); needs merge.",
+        "CONTRIBUTING.md:16 - low - unpinned pip install pillow. Fix ready in 0f4031b (pip install -r requirements.txt); needs #4 and this branch merged."
+      ],
+      "evidence": [
+        "Branch feature/release-process from origin/feature/pin-pillow (PR #4), commit 0f4031b: VERSION, CHANGELOG.md, CONTRIBUTING.md",
+        "./scripts/lint.sh on branch - shellcheck, ruff check, ruff format --check, mypy all pass",
+        "python3 scripts/check.py dist - all PASS; scripts/check_html.py index.html - PASS",
+        "Read the edited CHANGELOG.md and CONTRIBUTING.md lines 16, 24, 47-60",
+        "Scope: re-check of the 5 build-release findings only, on the fix branch",
+        "Not checked: push/PR/tag/GitHub release (need owner approval); fresh-clone build of the fix branch"
+      ]
+    },
     "dependencies": {
       "checkedAt": "2026-11-28T22:43:50.463Z",
       "commit": "04e218b",
