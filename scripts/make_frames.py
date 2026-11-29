@@ -203,6 +203,69 @@ def crosshair(f, i, s):
         d.rectangle([a, b], fill=red)
 
 
+# 18x14 pixel hound (original art). d = dark ear, t = tan muzzle, n = nose, w = white chest
+DOG_PAL = {
+    "k": (0, 0, 0),
+    "b": (172, 124, 0),
+    "d": (136, 20, 0),
+    "t": (252, 216, 168),
+    "n": (0, 0, 0),
+    "w": (252, 252, 252),
+}
+DOG_BODY = [
+    "...........kkkk...",
+    "..........kbbbbk..",
+    ".........kbbkbbbk.",
+    ".........kbbbbbtnk",
+    "..k......kdbbbttk.",
+    ".kbk.....kddkkkk..",
+    ".kbbkkkkkbddbk....",
+    "..kbbbbbbbbbbk....",
+    "..kbbbbwwwbbbk....",
+    "..kbbbwwwwbbk.....",
+    "..kbbkkkkkbbk.....",
+]
+DOG_WALK1 = DOG_BODY + [".kbk.kk..kbk.kk...", ".kk..kbk.kk..kbk..", "......kk......kk.."]
+DOG_WALK2 = DOG_BODY + ["...kbk..kbkkbk....", "...kbk..kbkkbk....", "...kk...kk.kk....."]
+DOG_FACE = [
+    "..kk..........kk..",
+    ".kddk.kkkkkk.kddk.",
+    ".kddkkbbbbbbkkddk.",
+    ".kddkbbkbbkbbkddk.",
+    "..kdkbbbbbbbbkdk..",
+    "...kkbbttttbbkk...",
+    ".....kbtnntbk.....",
+    ".....kbttttbk.....",
+    "......kkttkk......",
+    ".....kbbkkbbk.....",
+    "....kbbbbbbbbk....",
+    "...kbbbwwwwbbbk...",
+    "...kbbbwwwwbbbk...",
+    "...kbbbbbbbbbbk...",
+]
+DOG_LAUGH1 = (
+    DOG_FACE[:3]
+    + [".kddkbkkbbkkbkddk."]
+    + DOG_FACE[4:6]
+    + [
+        ".....kbtkktbk.....",
+        ".....kbkwwkbk.....",
+    ]
+    + DOG_FACE[8:]
+)
+DOG_LAUGH2 = DOG_FACE[:3] + [".kddkbkkbbkkbkddk."] + DOG_FACE[4:]
+
+
+def dog_sprite(rows):
+    img = Image.new("RGBA", (len(rows[0]) * PX, len(rows) * PX), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    for y, row in enumerate(rows):
+        for x, c in enumerate(row):
+            if c in DOG_PAL:
+                d.rectangle([x * PX, y * PX, x * PX + PX - 1, y * PX + PX - 1], fill=DOG_PAL[c])
+    return img
+
+
 def game_assets(out="build/game"):
     """Scene without HUD/title, grass foreground (sky made transparent) and a duck sheet."""
     os.makedirs(out, exist_ok=True)
@@ -219,6 +282,14 @@ def game_assets(out="build/game"):
         sheet.paste(sprite(rows, False), (n * cell.width, 0))
     sheet.paste(sprite(DOWN, False).transpose(Image.FLIP_TOP_BOTTOM), (len(poses) * cell.width, 0))
     sheet.save(f"{out}/duck.png")
+    dogs = [DOG_WALK1, DOG_WALK2, DOG_FACE, DOG_LAUGH1, DOG_LAUGH2]
+    cw, ch = len(DOG_FACE[0]) * PX, len(DOG_FACE) * PX
+    for rows in dogs:
+        assert len(rows) == len(DOG_FACE) and all(len(r) == len(DOG_FACE[0]) for r in rows)
+    dsheet = Image.new("RGBA", (cw * len(dogs), ch), (0, 0, 0, 0))
+    for n, rows in enumerate(dogs):
+        dsheet.paste(dog_sprite(rows), (n * cw, 0))
+    dsheet.save(f"{out}/dog.png")
 
 
 game_assets()

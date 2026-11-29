@@ -48,6 +48,9 @@
     #hits span { display: inline-block; width: 14px; height: 14px; margin: 0 3px; background: #fcfcfc; }
     #hits span.hit { background: #f83800; }
     #hits span.miss { background: #444; }
+    #mute { font: 700 14px system-ui, sans-serif; padding: 6px 12px; border-radius: 6px;
+            border: 2px solid #fcfcfc; background: #000; color: #fcfcfc; cursor: pointer; }
+    #mute:focus-visible { outline: 3px solid #58d854; outline-offset: 2px; }
     a { color: #9fc3ff; }
   </style>
 </head>
@@ -63,10 +66,12 @@
       <span><b>SHOT</b><span id="shots">▮▮▮</span></span>
       <span><b>HIT</b><span id="hits"></span></span>
       <span><b>SCORE</b><span id="score">000000</span></span>
+      <button id="mute" type="button" aria-pressed="true">Sound: on</button>
     </div>
     <p>Click or tap the duck. Three shots per duck, ten ducks per round.
       <a href="https://github.com/g-baskin/animated-og-card">View the repo</a></p>
   </main>
+  <script src="game/sound.js" defer></script>
   <script src="game/game.js" defer></script>
 </body>
 </html>
