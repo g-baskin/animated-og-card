@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Builds "$DIST"/card.png (poster), card.webp + card.gif (+ card.avif) (animated), card.mp4 (video).
 # Usage: ./scripts/build.sh "Title" "subtitle"   (DIST=dir to write elsewhere)
+#   FRAMES=python skips HyperFrames and draws the card frames with Pillow
 #   MODE=autoplay|player rewrites $HTML (default index.html) to that tag set; IMAGE=webp|avif|gif
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -17,6 +18,15 @@ if ! ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libwebp; then
 fi
 rm -rf build && mkdir -p build "$DIST"
 python3 scripts/make_frames.py "${1:-My Project}" "${2:-github.com/you/my-project}"
+# Card frames come from HyperFrames (hyperframes/index.html rendered in headless Chrome).
+# FRAMES=python, a custom sprite in assets/sprite/, or no npx keeps the Pillow frames instead.
+if [ "${FRAMES:-hyperframes}" = hyperframes ] && ! ls assets/sprite/*.png >/dev/null 2>&1; then
+  if command -v npx >/dev/null 2>&1; then
+    python3 scripts/hf_frames.py "${1:-My Project}" "${2:-github.com/you/my-project}"
+  else
+    echo "warning: npx not found (Node 22+ needed for HyperFrames); using Pillow frames" >&2
+  fi
+fi
 # Game art for index.html (same sprites as the card).
 rm -rf "$DIST"/game && cp -r build/game "$DIST"/game
 F=build/frames/f%04d.png
