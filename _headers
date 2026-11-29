@@ -1,0 +1,3 @@
+# Pages adds X-Robots-Tag: noindex to non-production branches; link-preview bots may skip those.
+/*
+  ! X-Robots-Tag

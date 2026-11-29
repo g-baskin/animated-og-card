@@ -23,6 +23,7 @@ jobs:
           mkdir _site
           cp index.html _site/
           cp -r dist _site/
+          cp _headers _site/
           # dev deploys to its own preview URL, so its og tags must point there.
           if [ "$GITHUB_REF_NAME" = dev ]; then
             sed -i 's#https://animated-og-card.pages.dev/#https://dev.animated-og-card.pages.dev/#g' _site/index.html

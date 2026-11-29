@@ -5,6 +5,8 @@ export async function onRequestGet({ request, next, env }) {
   const res = await next();
   const headers = new Headers(res.headers);
   headers.append("Vary", "User-Agent");
+  // Pages marks the dev branch noindex; keep preview bots treating it like production.
+  headers.delete("X-Robots-Tag");
   const type = headers.get("Content-Type") || "";
   if (res.status !== 200 || !type.includes("text/html") || !isDiscordbot(request.headers.get("User-Agent"))) {
     return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
