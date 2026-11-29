@@ -19,7 +19,7 @@ Facebook/Messenger, X, and Android Google Messages will show the poster, so **fr
 Requires Python 3 + Pillow and ffmpeg.
 
 ```bash
-pip install pillow
+pip install -r requirements.txt
 ./scripts/build.sh "My Project" "github.com/g-baskin/my-project"
 ```
 
