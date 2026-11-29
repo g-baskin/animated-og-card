@@ -29,17 +29,44 @@
   <meta name="twitter:image" content="https://animated-og-card.pages.dev/dist/card.png">
 
   <style>
-    body { margin: 0; font-family: system-ui, sans-serif; background: #1e1848; color: #fff;
+    body { margin: 0; font-family: system-ui, sans-serif; background: #000; color: #fcfcfc;
            display: grid; place-items: center; min-height: 100vh; }
-    main { max-width: 900px; padding: 24px; text-align: center; }
-    img { width: 100%; image-rendering: pixelated; border-radius: 12px; }
+    main { width: min(1200px, 100%); padding: 16px; box-sizing: border-box; text-align: center; }
+    h1 { margin: 8px 0 12px; font-size: clamp(22px, 4vw, 40px); }
+    .stage { position: relative; }
+    canvas { display: block; width: 100%; height: auto; image-rendering: pixelated;
+             cursor: crosshair; touch-action: manipulation; border-radius: 8px 8px 0 0; }
+    #msg { position: absolute; top: 40%; left: 0; right: 0; font-size: clamp(20px, 4vw, 44px);
+           font-weight: 800; text-shadow: 3px 3px 0 #000; pointer-events: none; margin: 0; }
+    #start { position: absolute; top: 55%; left: 50%; transform: translateX(-50%);
+             font: 700 clamp(16px, 2.5vw, 24px) system-ui, sans-serif; padding: 12px 28px;
+             border: 3px solid #fcfcfc; border-radius: 6px; background: #f83800; color: #fcfcfc; cursor: pointer; }
+    #start:focus-visible { outline: 3px solid #58d854; outline-offset: 3px; }
+    .hud { display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; align-items: center;
+           background: #000; padding: 12px 20px; font-weight: 700; border-radius: 0 0 8px 8px; }
+    .hud b { color: #58d854; margin-right: 8px; }
+    #hits span { display: inline-block; width: 14px; height: 14px; margin: 0 3px; background: #fcfcfc; }
+    #hits span.hit { background: #f83800; }
+    #hits span.miss { background: #444; }
     a { color: #9fc3ff; }
   </style>
 </head>
 <body>
   <main>
-    <img src="dist/card.webp" alt="Animated card preview">
-    <p><a href="https://github.com/g-baskin/animated-og-card">View the repo</a></p>
+    <h1>Animated OG Card</h1>
+    <div class="stage">
+      <canvas id="game" width="1200" height="560" aria-label="Duck shooting game: click or tap the duck to shoot it"></canvas>
+      <p id="msg" aria-live="polite"></p>
+      <button id="start" type="button" disabled>Play</button>
+    </div>
+    <div class="hud">
+      <span><b>SHOT</b><span id="shots">▮▮▮</span></span>
+      <span><b>HIT</b><span id="hits"></span></span>
+      <span><b>SCORE</b><span id="score">000000</span></span>
+    </div>
+    <p>Click or tap the duck. Three shots per duck, ten ducks per round.
+      <a href="https://github.com/g-baskin/animated-og-card">View the repo</a></p>
   </main>
+  <script src="game/game.js" defer></script>
 </body>
 </html>

@@ -8,7 +8,7 @@ import math
 import os
 import sys
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 W, H = 1200, 630
 FPS, SECONDS = 24, 4
@@ -72,6 +72,21 @@ PAL = {
     "e": (252, 252, 252),
 }
 POSES = [UP, MID, DOWN, MID]
+# hit: wings flung up, startled eye; the game shows it before the duck drops
+HIT = [
+    "..kk......kk....",
+    ".kwwk....kwwk...",
+    ".kwwwk..kwwwk...",
+    "..kwwwkkwwwkkk..",
+    "...kwwwwwwkgggk.",
+    "..kkkbbbbbkgnggk",
+    ".kbbbbbbbbngggyy",
+    "kbbbbbbbbbbccky.",
+    ".kbbbbbbbbcck...",
+    "..kkkkbbbbkk....",
+    "......kykk......",
+    "................",
+]
 PX = 10  # size of one "pixel"
 
 
@@ -117,7 +132,7 @@ def block(d, x, y, w, h, fill):
     d.rectangle([x, y, x + w - 1, y + h - 1], fill=fill)
 
 
-def background():
+def background(hud=True):
     bg = Image.new("RGB", (W, H), SKY)
     d = ImageDraw.Draw(bg)
     # tree: trunk and blocky canopy on the right
@@ -143,6 +158,8 @@ def background():
     for x in range(0, W, 40):
         block(d, x + 5, top + 20 + (x % 30), 10, 30, DARK)
     block(d, 0, HUD_Y - 20, W, 20, DIRT)
+    if not hud:
+        return bg
     # score bar
     block(d, 0, HUD_Y, W, H - HUD_Y, (0, 0, 0))
     small = font(26)
@@ -161,6 +178,27 @@ def background():
 
 
 BG = background()
+
+
+def game_assets(out="build/game"):
+    """Scene without HUD/title, grass foreground (sky made transparent) and a duck sheet."""
+    os.makedirs(out, exist_ok=True)
+    plain = background(hud=False).crop((0, 0, W, HUD_Y))
+    plain.save(f"{out}/bg.png")
+    diff = ImageChops.difference(plain, Image.new("RGB", plain.size, SKY)).convert("L")
+    fg = plain.convert("RGBA")
+    fg.putalpha(diff.point(lambda v: 255 if v else 0))
+    fg.crop((0, HUD_Y - 190, W, HUD_Y)).save(f"{out}/fg.png")
+    poses = [UP, MID, DOWN, HIT]
+    cell = sprite(UP, False)
+    sheet = Image.new("RGBA", (cell.width * (len(poses) + 1), cell.height), (0, 0, 0, 0))
+    for n, rows in enumerate(poses):
+        sheet.paste(sprite(rows, False), (n * cell.width, 0))
+    sheet.paste(sprite(DOWN, False).transpose(Image.FLIP_TOP_BOTTOM), (len(poses) * cell.width, 0))
+    sheet.save(f"{out}/duck.png")
+
+
+game_assets()
 N = FPS * SECONDS
 for i in range(N):
     t = i / N
