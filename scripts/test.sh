@@ -29,8 +29,9 @@ fi
 echo "PASS check_html.py rejects wrong og:type"
 
 echo "== game art exported and script parses"
-for f in bg fg duck; do [ -s "$tmp/out/game/$f.png" ] || { echo "FAIL game/$f.png missing"; exit 1; }; done
+for f in bg fg duck dog; do [ -s "$tmp/out/game/$f.png" ] || { echo "FAIL game/$f.png missing"; exit 1; }; done
 node --check game/game.js
+node --check game/sound.js
 echo "PASS game assets and game.js"
 
 echo "== og_tags.js unit tests"
