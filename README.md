@@ -46,6 +46,10 @@ python3 scripts/set_mode.py index.html autoplay avif       # switch without rebu
 curl -s -A 'Mozilla/5.0 (compatible; Discordbot/2.0)' https://your-site/ | grep og:
 ```
 
+## Play
+
+The site itself is a small duck-shooting game: click or tap the duck (3 shots per duck, 10 ducks per round). It lives in `game/game.js` and draws art that `build.sh` exports to `dist/game/` from the same sprites as the card. Link previews stay the animated card; chat apps can't run games.
+
 ## Use your own character
 
 Drop numbered PNG frames (e.g. a 16- or 32-px sprite walk cycle from Aseprite) into `assets/sprite/`:

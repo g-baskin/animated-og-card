@@ -17,6 +17,8 @@ if ! ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libwebp; then
 fi
 rm -rf build && mkdir -p build "$DIST"
 python3 scripts/make_frames.py "${1:-My Project}" "${2:-github.com/you/my-project}"
+# Game art for index.html (same sprites as the card).
+rm -rf "$DIST"/game && cp -r build/game "$DIST"/game
 F=build/frames/f%04d.png
 cp build/frames/f0000.png "$DIST"/card.png
 ffmpeg -y -loglevel error -framerate 24 -i "$F" -c:v libx264 -preset veryfast \
