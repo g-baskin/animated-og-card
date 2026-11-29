@@ -21,7 +21,13 @@ F=build/frames/f%04d.png
 cp build/frames/f0000.png "$DIST"/card.png
 ffmpeg -y -loglevel error -framerate 24 -i "$F" -c:v libx264 -preset veryfast \
   -pix_fmt yuv420p -movflags +faststart -crf 23 "$DIST"/card.mp4
-ffmpeg -y -loglevel error -framerate 24 -i "$F" -c:v libwebp -loop 0 -quality 75 "$DIST"/card.webp
+# Pillow's animated WebP stores only changed pixels per frame: pixel art stays lossless and small.
+python3 - "$DIST"/card.webp <<'PY'
+import glob, sys
+from PIL import Image
+fs = [Image.open(p).convert("RGB") for p in sorted(glob.glob("build/frames/*.png"))]
+fs[0].save(sys.argv[1], save_all=True, append_images=fs[1:], duration=42, loop=0, lossless=True, method=4)
+PY
 ffmpeg -y -loglevel error -framerate 12 -i "$F" \
   -vf "fps=12,scale=600:-1:flags=neighbor,split[a][b];[a]palettegen[p];[b][p]paletteuse" \
   -loop 0 "$DIST"/card.gif

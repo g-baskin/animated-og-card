@@ -1,5 +1,6 @@
-"""Generate placeholder animation frames: a 16-bit-style pixel bird
-flapping back and forth across a 1200x630 card. Swap in your own sprite
+"""Generate placeholder animation frames: an NES light-gun-style scene
+(sky, tree, tall grass, score bar) with a pixel mallard flying back and forth
+across a 1200x630 card. Original art, not game assets. Swap in your own sprite
 by dropping PNG frames into assets/sprite/ (see README)."""
 
 import glob
@@ -16,38 +17,61 @@ SUBTITLE = sys.argv[2] if len(sys.argv) > 2 else "github.com/you/my-project"
 OUT = "build/frames"
 os.makedirs(OUT, exist_ok=True)
 
-# 12x10 pixel bird, two wing poses. . = empty, k = outline, b = body, w = wing, y = beak, e = eye
+# 16x12 pixel mallard, three wing poses.
+# k = outline, g = green head, n = neck ring, c = chest, b = body, w = wing, y = bill/feet, e = eye
 UP = [
-    "..kk........",
-    ".kwwk.......",
-    "kwwwwk..kkk.",
-    ".kwwwkkkbbbk",
-    "..kbbbbbbebk",
-    ".kbbbbbbbbyy",
-    ".kbbbbbbbbk.",
-    "..kbbbbbbk..",
-    "...kkkkkk...",
-    "............",
+    "...kk...........",
+    "..kwwk..........",
+    "..kwwwk....kkk..",
+    "...kwwwk..kgggk.",
+    "....kwwwkkggegk.",
+    "..kkkbbbbbngggyy",
+    ".kbbbbbbbbbccky.",
+    "kbbbbbbbbbbcck..",
+    ".kbbbbbbbbcck...",
+    "..kkkkbbbbkk....",
+    "......kykk......",
+    "................",
+]
+MID = [
+    "................",
+    "................",
+    "...........kkk..",
+    "..........kgggk.",
+    "..kkkkkkkkggegk.",
+    ".kwwwwwbbbngggyy",
+    "kbbwwwbbbbbccky.",
+    "kbbbbbbbbbbcck..",
+    ".kbbbbbbbbcck...",
+    "..kkkkbbbbkk....",
+    "......kykk......",
+    "................",
 ]
 DOWN = [
-    "............",
-    "............",
-    "........kkk.",
-    "..kkkkkkbbbk",
-    ".kbbbbbbbebk",
-    "kbbwwwbbbbyy",
-    "kwwwwwkbbbk.",
-    ".kwwwk.bbk..",
-    "..kkk.kkkk..",
-    "............",
+    "................",
+    "................",
+    "...........kkk..",
+    "..........kgggk.",
+    "...kkkkkkkggegk.",
+    "..kbbbbbbbngggyy",
+    ".kbbbbbbbbbccky.",
+    "kbbbwwwwbbbcck..",
+    ".kbwwwwwkbcck...",
+    "..kwwwwk.kk.....",
+    "...kwwk.kyk.....",
+    "....kk..........",
 ]
 PAL = {
-    "k": (20, 20, 35),
-    "b": (90, 170, 255),
-    "w": (40, 110, 220),
-    "y": (255, 200, 40),
-    "e": (255, 255, 255),
+    "k": (0, 0, 0),
+    "g": (0, 168, 0),
+    "n": (252, 252, 252),
+    "c": (136, 20, 0),
+    "b": (124, 124, 124),
+    "w": (172, 124, 0),
+    "y": (248, 184, 0),
+    "e": (252, 252, 252),
 }
+POSES = [UP, MID, DOWN, MID]
 PX = 10  # size of one "pixel"
 
 
@@ -69,7 +93,7 @@ def frame_sprite(i, flip):
         s = Image.open(custom[(i // 4) % len(custom)]).convert("RGBA")
         s = s.resize((s.width * PX // 2, s.height * PX // 2), Image.NEAREST)
         return s.transpose(Image.FLIP_LEFT_RIGHT) if flip else s
-    return sprite(UP if (i // 4) % 2 == 0 else DOWN, flip)
+    return sprite(POSES[(i // 3) % len(POSES)], flip)
 
 
 def font(size):
@@ -82,17 +106,57 @@ def font(size):
     return ImageFont.load_default()
 
 
+SKY = (60, 188, 252)  # NES palette light blue
+DARK, GRASS, LIGHT = (0, 88, 0), (0, 168, 0), (88, 216, 84)
+DIRT, HUD_Y = (136, 112, 0), H - 70
+
+
+def block(d, x, y, w, h, fill):
+    if w <= 0 or h <= 0:
+        return
+    d.rectangle([x, y, x + w - 1, y + h - 1], fill=fill)
+
+
 def background():
-    bg = Image.new("RGB", (W, H))
+    bg = Image.new("RGB", (W, H), SKY)
     d = ImageDraw.Draw(bg)
-    for y in range(0, H, 10):  # banded sky, retro style
-        t = y / H
-        d.rectangle([0, y, W, y + 10], fill=(int(30 + 60 * t), int(20 + 40 * t), int(70 + 60 * t)))
-    d.rectangle([0, H - 80, W, H], fill=(40, 140, 70))
+    # tree: trunk and blocky canopy on the right
+    block(d, 960, 250, 50, HUD_Y - 250, (136, 20, 0))
+    for cx, cy, r in [(985, 230, 90), (930, 270, 60), (1040, 270, 60), (985, 170, 60)]:
+        for y in range(cy - r, cy + r, 10):
+            half = int((r * r - (y - cy) ** 2) ** 0.5) // 10 * 10
+            block(d, cx - half, y, 2 * half, 10, GRASS)
+    block(d, 960, 300, 20, 10, DARK)
+    block(d, 1000, 200, 20, 10, DARK)
+    # bushes behind the grass
+    for cx in (140, 560):
+        for y in range(HUD_Y - 190, HUD_Y - 110, 10):
+            half = int((40**2 - (y - (HUD_Y - 150)) ** 2) ** 0.5 // 10 * 10 * 1.6)
+            block(d, cx - half, y, 2 * half, 10, LIGHT)
+    # tall grass with spiky blades, then a dirt strip
+    top = HUD_Y - 130
+    block(d, 0, top, W, HUD_Y - top, GRASS)
     for x in range(0, W, 20):
-        d.rectangle([x, H - 90, x + 9, H - 81], fill=(40, 140, 70))
-    d.text((80, 90), TITLE, font=font(84), fill=(255, 255, 255))
-    d.text((84, 200), SUBTITLE, font=font(34), fill=(200, 210, 255))
+        hgt = 20 + (x * 37 % 50)
+        block(d, x, top - hgt, 10, hgt, GRASS)
+        block(d, x + 10, top - hgt // 2, 10, hgt // 2, DARK)
+    for x in range(0, W, 40):
+        block(d, x + 5, top + 20 + (x % 30), 10, 30, DARK)
+    block(d, 0, HUD_Y - 20, W, 20, DIRT)
+    # score bar
+    block(d, 0, HUD_Y, W, H - HUD_Y, (0, 0, 0))
+    small = font(26)
+    d.text((40, HUD_Y + 20), "SHOT", font=small, fill=(88, 216, 84))
+    for n in range(3):
+        block(d, 130 + n * 24, HUD_Y + 22, 12, 24, (252, 252, 252))
+    d.text((260, HUD_Y + 20), "HIT", font=small, fill=(88, 216, 84))
+    for n in range(10):
+        block(d, 330 + n * 34, HUD_Y + 24, 20, 20, (252, 252, 252) if n < 3 else (248, 56, 0))
+    d.text((W - 280, HUD_Y + 20), "SCORE 001500", font=small, fill=(252, 252, 252))
+    # title with a hard drop shadow, NES style
+    for (dx, dy), col in (((6, 6), (0, 0, 0)), ((0, 0), (252, 252, 252))):
+        d.text((80 + dx, 70 + dy), TITLE, font=font(84), fill=col)
+        d.text((84 + dx // 2, 180 + dy // 2), SUBTITLE, font=font(34), fill=col)
     return bg
 
 
@@ -104,7 +168,7 @@ for i in range(N):
     flip = math.cos(2 * math.pi * t) < 0  # face travel direction
     s = frame_sprite(i, flip)
     px = int(80 + x * (W - 160 - s.width))
-    py = int(360 + 25 * math.sin(4 * math.pi * t))  # gentle bob
+    py = int(225 + 30 * math.sin(4 * math.pi * t))  # gentle bob
     f = BG.copy()
     f.paste(s, (px, py), s)
     f.save(f"{OUT}/f{i:04d}.png")
